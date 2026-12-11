@@ -150,7 +150,7 @@
      <div class="field"><label for="preferred_contact">Preferred contact</label><select id="preferred_contact"><option>SMS</option><option>Call</option><option>Email</option><option>Messenger</option></select></div>
      <hr class="form-divider">
      <div class="form-section-title">Clinic visit</div>
-     <div class="field span2"><label for="service_received">Service received</label><input id="service_received" list="clinicServices" maxlength="500" placeholder="e.g. Ombre Powder Brows, Lash Lift"><datalist id="clinicServices"><option value="Microblading"><option value="Nano Blading"><option value="Ombre Powder Brows"><option value="Combination Brows"><option value="Combi Nano Brows"><option value="Candy Lip Blush Tattoo"><option value="Cheek Blush Tattoo"><option value="Scalp Micropigmentation"><option value="Lash Lift"><option value="Lash Extensions"><option value="Nail Services"><option value="Facials"><option value="Waxing"><option value="Medical Aesthetics"><option value="Other"></datalist><span class="field-hint">Choose a suggestion or type a custom service. Add multiple services separated by commas.</span></div>
+     <div class="field span2"><label for="service_received">Service received</label><input id="service_received" type="text" maxlength="500" placeholder="Type the service received"><span class="field-hint">Enter the service in your own words. Separate multiple services with commas.</span></div>
      <div class="field span2"><label for="address">Address</label><input id="address" maxlength="500" placeholder="Barangay, city / municipality"></div>
      <div class="field span2"><label for="notes">Client notes</label><textarea id="notes" maxlength="5000" placeholder="General administrative notes only. Keep detailed clinical information in the appropriate clinical record."></textarea></div>
      <div class="field span2"><label class="checkline"><input id="marketing_consent" type="checkbox"> Client separately agreed to receive marketing messages.</label><span class="field-hint">Only tick this when the client has clearly opted in.</span></div>
@@ -196,7 +196,7 @@
   const displayName=(profile&&profile.full_name)||user.email||'Clinic staff';
   $('sideName').textContent=displayName;$('sideRole').textContent=roleLabel(profile&&profile.role);$('sideAvatar').textContent=initials(displayName);
   serviceCatalog=Array.from(new Set(SERVICE_DEFAULTS.concat((s.data||[]).map(function(x){return x.name}).filter(Boolean)))).sort();
-  $('clinicServices').innerHTML=serviceCatalog.map(function(n){return '<option value="'+esc(n)+'"></option>'}).join('');
+  
   if(c.error){clients=[];renderAll();toast('Could not load client records: '+c.error.message);return}
   clients=c.data||[];renderAll();
  }
